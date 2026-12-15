@@ -5,6 +5,15 @@ window.SITE = {
   creci: "CRECI 76.491/RJ – 92.659/RJ",
   instagram: "https://www.instagram.com/francaescobarimoveis", // ex.: "https://www.instagram.com/seuperfil" (vazio = não mostra)
 
+  // Filtro de busca (listas fixas; imóveis cadastrados em outros valores também aparecem)
+  tipos: ["Casa", "Casa Duplex", "Loft", "Lote", "Sobrado", "Terreno", "Terreno Comercial", "Triplex"],
+  cidades: ["Araruama", "Cabo Frio", "Saquarema"],
+  bairros: {
+    "Araruama": ["Areal", "Bananeiras (Iguabinha)", "Coqueiral", "Fazendinha", "Iguabinha", "Pontinha", "Praça da Bandeira", "Vila Capri"],
+    "Cabo Frio": [],   // a lista cresce sozinha conforme os imóveis cadastrados
+    "Saquarema": []
+  },
+
   // WhatsApp dos corretores (apenas números, com 55 + DDD)
   corretores: [
     { id: "a", whatsapp: "5522974008153", telefone: "(22) 97400-8153" },
