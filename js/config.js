@@ -3,7 +3,7 @@ window.SITE = {
   nome: "França e Escobar Imóveis",
   endereco: "Avenida James Mendonça Clark, 100 – Loja 01, Pontinha – Araruama/RJ – CEP 28982-050",
   creci: "CRECI 76.491/RJ – 92.659/RJ",
-  instagram: "", // ex.: "https://www.instagram.com/seuperfil" (vazio = não mostra)
+  instagram: "https://www.instagram.com/francaescobarimoveis", // ex.: "https://www.instagram.com/seuperfil" (vazio = não mostra)
 
   // WhatsApp dos corretores (apenas números, com 55 + DDD)
   corretores: [
