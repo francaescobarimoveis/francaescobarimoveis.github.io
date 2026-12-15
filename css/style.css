@@ -113,7 +113,7 @@ select,input[type=text],input[type=tel]{width:100%;min-height:46px;padding:0 12p
 .modal-texto{padding:22px 20px 28px}
 .fechar{position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;border-radius:50%;border:0;background:rgba(29,36,43,.85);color:#fff;font-size:1.6rem;line-height:1;cursor:pointer}
 .galeria{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#111}
-.galeria img,.galeria .sem-foto-g{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/3;object-fit:cover;width:100%}
+.galeria img,.galeria .sem-foto-g{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/3;object-fit:contain;background:#111;width:100%}
 .sem-foto-g{display:grid;place-items:center;color:#aaa;background:#2a2a2a}
 .g-cont{position:absolute;left:12px;top:calc(min(100vw,760px)*0.75 - 38px);background:rgba(0,0,0,.65);color:#fff;font-size:.8rem;padding:3px 9px;border-radius:999px}
 .det{padding:16px 18px 0;display:grid;gap:10px}
