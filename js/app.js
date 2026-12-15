@@ -204,15 +204,15 @@
     $("#d-compartilhar").onclick = function () {
       var url = linkImovel(i.codigo);
       if (navigator.share) navigator.share({ title: i.titulo, url: url }).catch(function () {});
-      else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { $("#d-compartilhar").textContent = "Link copiado!"; });
+      else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { $("#d-compartilhar").textContent = "Link copiado!"; }).catch(function () {});
     };
     $$("[data-fechar]", m).forEach(function (b) { b.onclick = function () { fechar(m); }; });
-    if (atualizaHash) history.replaceState(null, "", "#imovel=" + encodeURIComponent(i.codigo));
+    if (atualizaHash) { try { history.replaceState(null, "", "#imovel=" + encodeURIComponent(i.codigo)); } catch (e) {} }
     track("view_item", { codigo: i.codigo, finalidade: i.finalidade, bairro: i.bairro });
   }
   function fechar(m) {
     m.hidden = true; document.body.style.overflow = "";
-    if (/^#imovel=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+    if (/^#imovel=/.test(location.hash)) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
   }
   function lerHash() {
     var m = /^#imovel=(.+)$/.exec(location.hash);
@@ -269,7 +269,7 @@
     linhas.push("", "Prioridade: " + cl);
     track("lead_form_submit", { interesse: d.interesse, prioridade: cl });
     var assunto = d.interesse === "anunciar" ? "anunciar" : d.interesse === "alugar" ? "locacao" : "venda";
-    window.open(waUrl(assunto, linhas.join("\n")), "_blank", "noopener");
+    var a = document.createElement("a"); a.href = waUrl(assunto, linhas.join("\n")); a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
   }
 
   /* ---------- Início ---------- */
