@@ -1,0 +1,51 @@
+[
+  {
+    "codigo": "EX01",
+    "finalidade": "venda",
+    "tipo": "Casa",
+    "titulo": "Casa de exemplo com 3 quartos",
+    "bairro": "Pontinha",
+    "cidade": "Araruama",
+    "valor": 450000,
+    "quartos": 3,
+    "suites": 1,
+    "banheiros": 2,
+    "vagas": 2,
+    "area_construida": 120,
+    "area_total": 360,
+    "descricao": "IMÓVEL DE EXEMPLO, usado só para testar o layout. Não é um anúncio real.",
+    "caracteristicas": ["Quintal", "Churrasqueira", "Portão eletrônico"],
+    "fotos": [],
+    "status": "disponivel",
+    "destaque": true
+  },
+  {
+    "codigo": "EX02",
+    "finalidade": "locacao",
+    "tipo": "Loft",
+    "titulo": "Loft de exemplo",
+    "bairro": "Areal",
+    "cidade": "Araruama",
+    "valor": 1200,
+    "quartos": 1,
+    "banheiros": 1,
+    "vagas": 1,
+    "descricao": "IMÓVEL DE EXEMPLO, usado só para testar o layout. Não é um anúncio real.",
+    "caracteristicas": ["Vista para a lagoa"],
+    "fotos": [],
+    "status": "disponivel"
+  },
+  {
+    "codigo": "EX03",
+    "finalidade": "venda",
+    "tipo": "Lote",
+    "titulo": "Lote de exemplo",
+    "bairro": "Iguabinha",
+    "cidade": "Araruama",
+    "valor": 120000,
+    "area_total": 360,
+    "descricao": "IMÓVEL DE EXEMPLO, usado só para testar o layout. Não é um anúncio real.",
+    "fotos": [],
+    "status": "negociado"
+  }
+]
