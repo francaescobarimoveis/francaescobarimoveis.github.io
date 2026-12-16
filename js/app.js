@@ -337,10 +337,11 @@
   /* ---------- Início ---------- */
   function iniciar() {
     $("#ano").textContent = new Date().getFullYear();
-    $("#creci").textContent = S.creci;
+    $("#corretores").innerHTML = S.corretores.map(function (c) { return '<p><strong>' + esc(c.nome) + '</strong> · CRECI ' + esc(c.creci) + '<br><a href="tel:+' + esc(c.whatsapp) + '">' + esc(c.telefone) + '</a></p>'; }).join("");
+    $("#rod-creci").textContent = "França e Escobar Imóveis - CRECI: 76.491/RJ - 92.659/RJ";
     $("#rod-end").textContent = S.endereco;
     $("#rod-mapa").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(S.endereco);
-    $("#rod-fones").innerHTML = S.corretores.map(function (c) { return '<a href="tel:+' + esc(c.whatsapp) + '">' + esc(c.telefone) + "</a>"; }).join(" · ");
+    $("#rod-fones").innerHTML = S.corretores.map(function (c) { return '<p><a href="tel:+' + esc(c.whatsapp) + '">' + esc(c.telefone) + '</a><br><span class="mini">' + esc(c.nome) + " · CRECI " + esc(c.creci) + "</span></p>"; }).join("");
     if (S.instagram) $("#rod-insta").innerHTML = '<a href="' + esc(S.instagram) + '" target="_blank" rel="noopener">Instagram</a>';
     if (S.instagram) { var ri = $("#rede-insta"); ri.href = S.instagram; ri.hidden = false; }
     ligarBotoesWa(); atualizarStatus(); setInterval(atualizarStatus, 60000);

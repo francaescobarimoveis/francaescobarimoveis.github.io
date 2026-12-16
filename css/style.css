@@ -176,3 +176,7 @@ select,input[type=text],input[type=tel]{width:100%;min-height:50px;padding:0 14p
   .grade{grid-template-columns:repeat(3,1fr)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.corretores p{margin:0 0 .7em}
+.rod-corretores p{margin:0 0 .6em;font-size:1.05rem}
+.agende{margin-bottom:.4em}
