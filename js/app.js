@@ -224,6 +224,8 @@
   function capaFoto() {
     var d = imoveis.filter(function (i) { return i.fotos && i.fotos.length && i.status !== "negociado"; });
     d.sort(function (a, b) { return (b.destaque ? 1 : 0) - (a.destaque ? 1 : 0); });
+    var fixo = d.filter(function (i) { return i.codigo === S.capaImovel; });
+    if (fixo.length) d = fixo;
     if (d.length) { $("#capa-foto").style.backgroundImage = "url('" + d[0].fotos[0] + "')"; $("#busca").classList.add("com-foto"); }
   }
   function valorNum(t) { var n = parseInt(String(t || "").replace(/\D/g, ""), 10); return isNaN(n) ? 0 : n; }

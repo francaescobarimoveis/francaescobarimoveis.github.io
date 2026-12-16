@@ -2,6 +2,8 @@
 window.SITE = {
   nome: "França e Escobar Imóveis",
   endereco: "Avenida James Mendonça Clark, 100 – Loja 01, Pontinha – Araruama/RJ – CEP 28982-050",
+  // código do imóvel cuja primeira foto aparece na capa (deixe "" para usar o primeiro destaque)
+  capaImovel: "CASA02",
   creci: "CRECI 76.491/RJ – 92.659/RJ",
   instagram: "https://www.instagram.com/francaescobarimoveis", // ex.: "https://www.instagram.com/seuperfil" (vazio = não mostra)
 
