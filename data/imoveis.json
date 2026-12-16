@@ -185,5 +185,47 @@
     ],
     "status": "disponivel",
     "destaque": true
+  },
+  {
+    "codigo": "CASA04",
+    "finalidade": "venda",
+    "tipo": "Casa",
+    "titulo": "Casa com piscina a menos de 50 m da Rodovia Amaral Peixoto",
+    "bairro": "Bananeiras (Iguabinha)",
+    "cidade": "Araruama",
+    "valor": 460000,
+    "quartos": 2,
+    "suites": 1,
+    "descricao": "Casa à venda a menos de 50 metros da Rodovia Amaral Peixoto.\n\nCasa principal: dois quartos (sendo uma suíte), sala, cozinha, banheiro social e área de serviço.\n\nParte externa: piscina, churrasqueira, banheiro, dois quartos e um quarto de guardados.\n\nLocalizada em rua que está sendo preparada para receber asfalto nos próximos dias, a menos de 50 metros da rodovia, na altura do Condomínio São José da Aldeia.",
+    "caracteristicas": [
+      "Piscina",
+      "Churrasqueira",
+      "Suíte",
+      "Dois quartos e banheiro na parte externa",
+      "Quarto de guardados",
+      "A menos de 50 m da Rodovia Amaral Peixoto"
+    ],
+    "fotos": [
+      "fotos/CASA04/01-piscina-deck.jpg",
+      "fotos/CASA04/02-entrada-jardim.jpg",
+      "fotos/CASA04/03-quintal.jpg",
+      "fotos/CASA04/04-casa-fundos.jpg",
+      "fotos/CASA04/05-sala.jpg",
+      "fotos/CASA04/06-sala-2.jpg",
+      "fotos/CASA04/07-cozinha.jpg",
+      "fotos/CASA04/08-cozinha-2.jpg",
+      "fotos/CASA04/09-quarto.jpg",
+      "fotos/CASA04/10-banheiro-social.jpg",
+      "fotos/CASA04/11-quarto-suite.jpg",
+      "fotos/CASA04/12-quarto-suite-2.jpg",
+      "fotos/CASA04/13-banheiro-suite.jpg",
+      "fotos/CASA04/14-banheiro-suite-2.jpg",
+      "fotos/CASA04/15-banheiro-suite-3.jpg",
+      "fotos/CASA04/16-jardim.jpg",
+      "fotos/CASA04/17-quarto-externo.jpg",
+      "fotos/CASA04/18-quarto-externo-2.jpg"
+    ],
+    "status": "disponivel",
+    "destaque": false
   }
 ]
