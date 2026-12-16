@@ -18,8 +18,8 @@ window.SITE = {
 
   // WhatsApp dos corretores (apenas números, com 55 + DDD)
   corretores: [
-    { id: "a", nome: "Matheus França", creci: "76.491/RJ", whatsapp: "5522974008153", telefone: "(22) 97400-8153" },
-    { id: "b", nome: "Guilherme Escobar", creci: "92.659/RJ", whatsapp: "5522992193982", telefone: "(22) 99219-3982" }
+    { id: "b", nome: "Guilherme Escobar", creci: "92.659/RJ", whatsapp: "5522992193982", telefone: "(22) 99219-3982" },
+    { id: "a", nome: "Matheus França", creci: "76.491/RJ", whatsapp: "5522974008153", telefone: "(22) 97400-8153" }
   ],
   // "alternar" = sorteia entre os corretores (o mesmo visitante vê sempre o mesmo número)
   // "por_assunto" = usa o mapa abaixo (ids dos corretores)

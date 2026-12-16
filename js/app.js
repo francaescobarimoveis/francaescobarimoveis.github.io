@@ -76,6 +76,18 @@
   function waUrl(assunto, texto) {
     return "https://wa.me/" + corretor(assunto).whatsapp + "?text=" + encodeURIComponent(texto);
   }
+  function abrirWa(texto, origem) {
+    var m = $("#m-wa");
+    $("#wa-opcoes").innerHTML = S.corretores.map(function (c) {
+      return '<a class="wa-op" target="_blank" rel="noopener" data-n="' + esc(c.id) + '" href="https://wa.me/' + esc(c.whatsapp) + "?text=" + encodeURIComponent(texto) + '">' +
+        '<span class="wa-op-ic"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2z"/></svg></span>' +
+        '<span class="wa-op-tx"><strong>' + esc(c.nome.split(" ")[0]) + '</strong><small>' + esc(c.telefone) + " · CRECI " + esc(c.creci) + "</small></span></a>";
+    }).join("");
+    $$(".wa-op", m).forEach(function (a) {
+      a.onclick = function () { store("fe_corretor", a.getAttribute("data-n")); track("whatsapp_click", { origem: origem || "geral", corretor: a.getAttribute("data-n") }); fechar(m); };
+    });
+    m.hidden = false; document.body.style.overflow = "hidden";
+  }
   var TEXTOS = {
     geral: "Olá! Vim pelo site da França e Escobar Imóveis e gostaria de atendimento.",
     anunciar: "Olá! Vim pelo site e quero anunciar meu imóvel com a França e Escobar Imóveis.",
@@ -86,7 +98,7 @@
       var tipo = a.getAttribute("data-wa");
       a.href = waUrl(tipo, TEXTOS[tipo] || TEXTOS.geral);
       a.target = "_blank"; a.rel = "noopener";
-      a.onclick = function () { track("whatsapp_click", { origem: tipo }); };
+      a.onclick = function (e) { e.preventDefault(); abrirWa(TEXTOS[tipo] || TEXTOS.geral, tipo); };
     });
   }
 
@@ -264,7 +276,7 @@
       '<button type="button" class="btn btn-ghost btn-bloco" id="d-compartilhar">Compartilhar</button></div></div>';
     var m = $("#m-imovel"); m.hidden = false; document.body.style.overflow = "hidden";
     var g = $("#galeria"); if (g) g.scrollLeft = 0;
-    var wa = $("#d-wa"); if (wa) wa.onclick = function () { track("whatsapp_click", { origem: "imovel", codigo: i.codigo }); };
+    var wa = $("#d-wa"); if (wa) wa.onclick = function (e) { e.preventDefault(); abrirWa(msg, "imovel:" + i.codigo); };
     $("#d-compartilhar").onclick = function () {
       var url = linkImovel(i.codigo);
       if (navigator.share) navigator.share({ title: i.titulo, url: url }).catch(function () {});
@@ -333,7 +345,7 @@
     linhas.push("", "Prioridade: " + cl);
     track("lead_form_submit", { interesse: d.interesse, prioridade: cl });
     var assunto = d.interesse === "anunciar" ? "anunciar" : d.interesse === "alugar" ? "locacao" : "venda";
-    var a = document.createElement("a"); a.href = waUrl(assunto, linhas.join("\n")); a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
+    abrirWa(linhas.join("\n"), "formulario");
   }
 
   /* ---------- Início ---------- */

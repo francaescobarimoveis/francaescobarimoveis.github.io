@@ -180,3 +180,12 @@ select,input[type=text],input[type=tel]{width:100%;min-height:50px;padding:0 14p
 .corretores p{margin:0 0 .7em}
 .rod-corretores p{margin:0 0 .6em;font-size:1.05rem}
 .agende{margin-bottom:.4em}
+
+.wa-opcoes{display:grid;gap:12px;margin-top:12px}
+.wa-op{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:#fff;border:1.5px solid var(--wa);color:var(--texto);text-decoration:none}
+.wa-op:active,.wa-op:hover{background:#eefaf2}
+.wa-op-ic{width:46px;height:46px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;flex:none}
+.wa-op-tx{display:grid;line-height:1.25}
+.wa-op-tx strong{font-size:1.1rem}
+.wa-op-tx small{color:var(--muted);font-size:.85rem}
+#m-wa{z-index:70}

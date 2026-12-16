@@ -16,7 +16,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="França & Escobar">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/style.css?v=11">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -237,6 +237,16 @@
   <button type="button" id="b-menu" aria-label="Abrir menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg><span>Menu</span></button>
 </nav>
 
+<!-- Escolha do corretor -->
+<div class="modal" id="m-wa" role="dialog" aria-modal="true" aria-label="Escolha com quem falar" hidden>
+  <div class="modal-in modal-texto">
+    <button class="fechar" type="button" data-fechar aria-label="Fechar">×</button>
+    <h2>Falar no WhatsApp</h2>
+    <p class="muted">Escolha com quem você quer conversar:</p>
+    <div class="wa-opcoes" id="wa-opcoes"></div>
+  </div>
+</div>
+
 <!-- Menu -->
 <div class="modal" id="m-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="modal-in modal-texto">
@@ -300,7 +310,7 @@
   </div>
 </div>
 
-<script src="js/config.js?v=10"></script>
-<script src="js/app.js?v=10"></script>
+<script src="js/config.js?v=11"></script>
+<script src="js/app.js?v=11"></script>
 </body>
 </html>
