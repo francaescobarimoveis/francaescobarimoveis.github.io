@@ -12,7 +12,7 @@
 <meta property="og:description" content="Imóveis para comprar e alugar em Araruama/RJ. Fale direto com um corretor pelo WhatsApp.">
 <meta property="og:locale" content="pt_BR">
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/style.css?v=7">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,29 +34,43 @@
 <body>
 
 <header class="topo">
+  <div class="topo-redes">
+    <a class="rede" id="rede-insta" href="#" target="_blank" rel="noopener" aria-label="Instagram" hidden>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm5 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm5.5-1.5h.01"/></svg>
+    </a>
+  </div>
   <a class="marca" href="#" aria-label="França e Escobar Imóveis, início">
-    <img class="marca-logo" src="img/logo-icone-branco.png" alt="" width="33" height="44">
-    <span class="marca-txt"><span class="marca-nome">França <small>&amp;</small> Escobar</span>
-    <span class="marca-sub">Imóveis · Araruama/RJ</span></span>
+    <img class="marca-logo" src="img/logo-completo-azul.png" alt="França &amp; Escobar Imóveis" width="230" height="auto">
   </a>
-  <a class="btn btn-wa btn-sm" data-wa="geral" href="#">WhatsApp</a>
+  <div class="topo-botoes">
+    <a class="pilula pilula-wa" data-wa="geral" href="#">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+      Falar no WhatsApp
+    </a>
+    <a class="pilula" href="#contato">Como chegar e telefones</a>
+  </div>
 </header>
 
 <main>
 
-<section class="hero" id="busca">
-  <div class="hero-in">
+<section class="capa" id="busca" aria-label="Busca de imóveis">
+  <div class="capa-foto" id="capa-foto" role="img" aria-label="Imóvel em destaque"></div>
+  <div class="capa-txt">
     <p class="hero-lema">Seu lar, nossa prioridade.</p>
-    <h1>Encontre seu imóvel em Araruama</h1>
-    <p class="hero-sub">Casas, sobrados, lotes, terrenos e lofts para comprar ou alugar. Atendimento direto pelo WhatsApp.</p>
+    <h1>Encontre o seu imóvel ideal</h1>
+  </div>
+</section>
 
+<section class="busca-sec">
+  <div class="cont cont-estreito">
     <form class="busca" id="form-busca" autocomplete="off">
-      <div class="abas" role="tablist" aria-label="Finalidade">
-        <button type="button" role="tab" class="aba ativa" data-fin="venda" aria-selected="true">Comprar</button>
-        <button type="button" role="tab" class="aba" data-fin="locacao" aria-selected="false">Alugar</button>
-      </div>
+      <h2 class="busca-tit">Busca de imóveis</h2>
       <label class="campo">
-        <span>Tipo de imóvel</span>
+        <span>Negócio</span>
+        <select id="f-fin"><option value="">Comprar ou alugar</option><option value="venda">Comprar</option><option value="locacao">Alugar</option></select>
+      </label>
+      <label class="campo">
+        <span>Tipo do imóvel</span>
         <select id="f-tipo"><option value="">Todos os tipos</option></select>
       </label>
       <label class="campo">
@@ -67,9 +81,16 @@
         <span>Bairro</span>
         <select id="f-bairro"><option value="">Todos os bairros</option></select>
       </label>
-      <button type="submit" class="btn btn-prim btn-bloco">Buscar imóveis</button>
+      <div class="par">
+        <label class="campo"><span>Valor mínimo</span><input type="text" id="f-min" inputmode="numeric" placeholder="R$ 0"></label>
+        <label class="campo"><span>Valor máximo</span><input type="text" id="f-max" inputmode="numeric" placeholder="R$ 0"></label>
+      </div>
+      <button type="submit" class="btn btn-prim btn-bloco">Pesquisar</button>
+      <details class="por-codigo">
+        <summary>Buscar por código</summary>
+        <label class="campo"><span>Código do imóvel</span><input type="text" id="f-cod" placeholder="Ex.: LOFT01"></label>
+      </details>
     </form>
-
     <p class="status-atend" id="status-atend" aria-live="polite"></p>
   </div>
 </section>
@@ -77,7 +98,7 @@
 <section class="secao" id="imoveis">
   <div class="cont">
     <div class="secao-cab">
-      <h2 id="titulo-lista">Imóveis para comprar</h2>
+      <h2 id="titulo-lista">Imóveis em destaque</h2>
       <p class="muted" id="contagem"></p>
     </div>
     <div class="grade" id="grade" aria-live="polite"></div>
@@ -190,21 +211,52 @@
 </main>
 
 <footer class="rodape" id="contato">
-  <div class="cont">
-    <h2 class="rodape-tit">França e Escobar Imóveis</h2>
+  <div class="cont cont-estreito">
+    <img class="rodape-logo" src="img/logo-completo-branco.png" alt="França &amp; Escobar Imóveis" width="200" height="auto" loading="lazy">
+    <h2 class="rodape-tit">França &amp; Escobar Imóveis</h2>
     <p id="rod-end"></p>
     <p><a id="rod-mapa" target="_blank" rel="noopener" href="#">Ver no mapa</a></p>
     <p id="rod-fones"></p>
     <p>Atendimento: segunda a sexta, 9h às 17h · sábado, 9h às 12h</p>
     <p id="rod-insta"></p>
     <p class="mini"><a href="#privacidade" data-abrir="privacidade">Política de privacidade</a></p>
-    <p class="mini">© <span id="ano"></span> França e Escobar Imóveis. Todos os direitos reservados.</p>
+    <p class="mini">© <span id="ano"></span> França &amp; Escobar Imóveis. Todos os direitos reservados.</p>
   </div>
 </footer>
 
-<a class="wa-flutuante" data-wa="geral" href="#" aria-label="Falar no WhatsApp">
-  <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M5 4h22a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H15l-7 5v-5H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z"/></svg>
-</a>
+<nav class="barra" aria-label="Menu principal">
+  <a href="#" id="b-inicio"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3 2 12h3v8h5v-5h4v5h5v-8h3z"/></svg><span>Início</span></a>
+  <button type="button" id="b-fav"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 21 10.600 19.700C5.400 15 2 11.900 2 8.100 2 5 4.400 3 7.300 3c1.700 0 3.300.8 4.700 2.300C13.400 3.800 15 3 16.700 3 19.600 3 22 5 22 8.100c0 3.800-3.400 6.900-8.600 11.600z"/></svg><span>Favoritos</span></button>
+  <a data-wa="geral" href="#"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2z"/></svg><span>WhatsApp</span></a>
+  <button type="button" id="b-menu" aria-label="Abrir menu"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg><span>Menu</span></button>
+</nav>
+
+<!-- Menu -->
+<div class="modal" id="m-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="modal-in modal-texto">
+    <button class="fechar" type="button" data-fechar aria-label="Fechar">×</button>
+    <h2>Menu</h2>
+    <ul class="menu-lista">
+      <li><a href="#busca" data-fechar-menu>Início e busca</a></li>
+      <li><a href="#imoveis" data-fechar-menu>Imóveis</a></li>
+      <li><a href="#procuro" data-fechar-menu>Não achei o que procuro</a></li>
+      <li><a href="#servicos" data-fechar-menu>Anunciar e financiamento</a></li>
+      <li><a href="#sobre" data-fechar-menu>Quem somos</a></li>
+      <li><a href="#contato" data-fechar-menu>Contato</a></li>
+      <li><a href="#privacidade" data-abrir="privacidade">Política de privacidade</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- Favoritos -->
+<div class="modal" id="m-fav" role="dialog" aria-modal="true" aria-label="Favoritos" hidden>
+  <div class="modal-in modal-texto">
+    <button class="fechar" type="button" data-fechar aria-label="Fechar">×</button>
+    <h2>Seus favoritos</h2>
+    <p class="muted">Ficam salvos só neste aparelho.</p>
+    <div class="grade" id="grade-fav"></div>
+  </div>
+</div>
 
 <!-- Detalhe do imóvel -->
 <div class="modal" id="m-imovel" role="dialog" aria-modal="true" aria-label="Detalhes do imóvel" hidden>
@@ -242,7 +294,7 @@
   </div>
 </div>
 
-<script src="js/config.js?v=5"></script>
-<script src="js/app.js?v=5"></script>
+<script src="js/config.js?v=7"></script>
+<script src="js/app.js?v=7"></script>
 </body>
 </html>

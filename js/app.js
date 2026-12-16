@@ -107,7 +107,7 @@
   }
 
   /* ---------- Dados e filtros ---------- */
-  var imoveis = [], filtro = { fin: "venda", tipo: "", cidade: "", bairro: "" };
+  var imoveis = [], filtro = { fin: "", tipo: "", cidade: "", bairro: "", min: 0, max: 0, cod: "" };
 
   function carregar() {
     var demo = /[?&]demo=1/.test(location.search);
@@ -118,7 +118,7 @@
         imoveis = (d || []).filter(function (i) { return S.negociados === "mostrar" || i.status !== "negociado"; });
       });
   }
-  function doFiltro(i) { return i.finalidade === filtro.fin; }
+  function doFiltro(i) { return !filtro.fin || i.finalidade === filtro.fin; }
   function cidadeDe(i) { return i.cidade || "Araruama"; }
   function unir(fixos, achados) {
     var v = {}, r = [];
@@ -143,7 +143,9 @@
   }
   function lista() {
     var l = imoveis.filter(function (i) {
-      return doFiltro(i) && (!filtro.tipo || i.tipo === filtro.tipo) && (!filtro.cidade || cidadeDe(i) === filtro.cidade) && (!filtro.bairro || i.bairro === filtro.bairro);
+      return doFiltro(i) && (!filtro.tipo || i.tipo === filtro.tipo) && (!filtro.cidade || cidadeDe(i) === filtro.cidade) && (!filtro.bairro || i.bairro === filtro.bairro) &&
+        (!filtro.min || i.valor >= filtro.min) && (!filtro.max || i.valor <= filtro.max) &&
+        (!filtro.cod || String(i.codigo).toLowerCase().indexOf(filtro.cod.toLowerCase()) > -1);
     });
     // disponíveis primeiro, destaque no topo, negociados no fim
     return l.sort(function (a, b) {
@@ -152,30 +154,79 @@
       return (b.destaque ? 1 : 0) - (a.destaque ? 1 : 0);
     });
   }
+  /* favoritos (ficam só no aparelho) */
+  function favs() { try { return JSON.parse(store("fe_fav") || "[]"); } catch (e) { return []; } }
+  function ehFav(c) { return favs().indexOf(c) > -1; }
+  function alternarFav(c) {
+    var f = favs(), n = f.indexOf(c);
+    if (n > -1) f.splice(n, 1); else f.push(c);
+    store("fe_fav", JSON.stringify(f));
+    track("favorito", { codigo: c });
+  }
+  var IC = {
+    quarto: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 18v-6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v6h-2v-2H5v2zm3-9V6h12v3h-2V8H8v1z"/></svg>',
+    banho: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 12h18v2a5 5 0 0 1-3 4.600V21h-2v-1.500H8V21H6v-2.400A5 5 0 0 1 3 14zm3-8a3 3 0 0 1 3 3H7a1 1 0 0 0-1-1 1 1 0 0 0-1 1v5H3V7a3 3 0 0 1 3-3z"/></svg>',
+    vaga: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 11l1.500-4.500A2 2 0 0 1 8.400 5h7.200a2 2 0 0 1 1.900 1.500L19 11a2 2 0 0 1 2 2v5h-2v-2H5v2H3v-5a2 2 0 0 1 2-2zm2.100 0h9.800l-1-3H8.100z"/></svg>',
+    area: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 3h8v2H5v6H3zm10 0h8v8h-2V5h-6zM3 13h2v6h6v2H3zm16 0h2v8h-8v-2h6z"/></svg>'
+  };
   function cardHtml(i) {
     var foto = i.fotos && i.fotos[0];
     var neg = i.status === "negociado";
-    var info = [];
-    if (i.quartos) info.push(i.quartos + (i.quartos > 1 ? " quartos" : " quarto"));
-    if (i.vagas) info.push(i.vagas + (i.vagas > 1 ? " vagas" : " vaga"));
-    if (i.banheiros) info.push(i.banheiros + (i.banheiros > 1 ? " banheiros" : " banheiro"));
+    var it = [];
+    if (i.quartos) it.push(IC.quarto + "<b>" + i.quartos + "</b><small>" + (i.quartos > 1 ? "quartos" : "quarto") + "</small>");
+    if (i.banheiros) it.push(IC.banho + "<b>" + i.banheiros + "</b><small>" + (i.banheiros > 1 ? "banheiros" : "banheiro") + "</small>");
+    if (i.vagas) it.push(IC.vaga + "<b>" + i.vagas + "</b><small>" + (i.vagas > 1 ? "vagas" : "vaga") + "</small>");
     var area = i.area_total || i.area_construida;
-    if (area) info.push(String(area).replace(".", ",") + " m²");
-    return '<button type="button" class="card' + (neg ? " negociado" : "") + '" data-cod="' + esc(i.codigo) + '" aria-label="Ver detalhes: ' + esc(i.titulo) + '">' +
+    if (area) it.push(IC.area + "<b>" + String(area).replace(".", ",") + "</b><small>m²</small>");
+    var tag = neg ? "Negociado" : (i.finalidade === "locacao" ? "Para alugar" : "À venda");
+    return '<article class="card' + (neg ? " negociado" : "") + '" data-cod="' + esc(i.codigo) + '">' +
       '<div class="card-foto">' + (foto ? '<img loading="lazy" src="' + esc(foto) + '" alt="' + esc(i.titulo) + '">' : '<span class="sem-foto">Foto em breve</span>') +
-      (neg ? '<span class="selo neg">Negociado</span>' : '<span class="selo">' + esc(i.codigo) + "</span>") + "</div>" +
-      '<div class="card-corpo"><span class="card-tipo">' + esc(i.tipo) + " · " + esc(i.bairro) + "</span>" +
-      '<span class="card-preco">' + brl(i.valor) + (i.finalidade === "locacao" ? " <small>/mês</small>" : "") + "</span>" +
-      '<span class="card-info">' + info.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</span></div></button>";
+      '<button type="button" class="coracao' + (ehFav(i.codigo) ? " on" : "") + '" data-fav="' + esc(i.codigo) + '" aria-label="Favoritar" aria-pressed="' + ehFav(i.codigo) + '"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 21 10.600 19.700C5.400 15 2 11.900 2 8.100 2 5 4.400 3 7.300 3c1.700 0 3.300.8 4.700 2.300C13.400 3.800 15 3 16.700 3 19.600 3 22 5 22 8.100c0 3.800-3.400 6.900-8.600 11.600z"/></svg></button>' +
+      "</div>" +
+      '<div class="card-corpo"><span class="tag' + (neg ? " neg" : "") + '">' + tag + '</span>' +
+      '<h3 class="card-tit"><a href="#imovel=' + encodeURIComponent(i.codigo) + '" class="card-link">' + esc(i.titulo) + "</a></h3>" +
+      '<p class="card-loc">' + esc(i.bairro) + " - " + esc(cidadeDe(i)) + "/RJ</p>" +
+      '<p class="card-cod">Cód. ' + esc(i.codigo) + " · " + esc(i.tipo) + "</p>" +
+      (it.length ? '<div class="card-info">' + it.map(function (x) { return "<span>" + x + "</span>"; }).join("") + "</div>" : "") +
+      '<p class="card-preco">' + brl(i.valor) + (i.finalidade === "locacao" ? " <small>/mês</small>" : "") + "</p></div></article>";
+  }
+  function ligarCards(raiz) {
+    $$(".card", raiz).forEach(function (c) {
+      c.onclick = function (e) {
+        if (e.target.closest && e.target.closest("[data-fav]")) return;
+        e.preventDefault(); abrirImovel(c.getAttribute("data-cod"), true);
+      };
+    });
+    $$("[data-fav]", raiz).forEach(function (b) {
+      b.onclick = function (e) {
+        e.stopPropagation();
+        alternarFav(b.getAttribute("data-fav"));
+        var on = ehFav(b.getAttribute("data-fav"));
+        b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+        if (raiz.id === "grade-fav") desenharFav();
+      };
+    });
   }
   function desenhar() {
     var l = lista();
     $("#grade").innerHTML = l.map(cardHtml).join("");
     $("#vazio").hidden = l.length > 0;
-    $("#titulo-lista").textContent = filtro.fin === "venda" ? "Imóveis para comprar" : "Imóveis para alugar";
-    $("#contagem").textContent = l.length ? l.length + (l.length > 1 ? " imóveis" : " imóvel") : "";
-    $$(".card").forEach(function (c) { c.onclick = function () { abrirImovel(c.getAttribute("data-cod"), true); }; });
+    $("#titulo-lista").textContent = filtro.fin === "venda" ? "Imóveis à venda" : filtro.fin === "locacao" ? "Imóveis para locação" : "Imóveis em destaque";
+    $("#contagem").textContent = l.length ? l.length + (l.length > 1 ? " imóveis encontrados" : " imóvel encontrado") : "";
+    ligarCards($("#grade"));
   }
+  function desenharFav() {
+    var f = favs(), l = imoveis.filter(function (i) { return f.indexOf(i.codigo) > -1; });
+    var g = $("#grade-fav");
+    g.innerHTML = l.length ? l.map(cardHtml).join("") : '<p class="muted">Você ainda não favoritou nenhum imóvel. Toque no coração de um imóvel para guardar aqui.</p>';
+    ligarCards(g);
+  }
+  function capaFoto() {
+    var d = imoveis.filter(function (i) { return i.fotos && i.fotos.length && i.status !== "negociado"; });
+    d.sort(function (a, b) { return (b.destaque ? 1 : 0) - (a.destaque ? 1 : 0); });
+    if (d.length) { $("#capa-foto").style.backgroundImage = "url('" + d[0].fotos[0] + "')"; $("#busca").classList.add("com-foto"); }
+  }
+  function valorNum(t) { var n = parseInt(String(t || "").replace(/\D/g, ""), 10); return isNaN(n) ? 0 : n; }
 
   /* ---------- Detalhe do imóvel ---------- */
   function linkImovel(cod) { return location.origin + location.pathname + "#imovel=" + encodeURIComponent(cod); }
@@ -291,27 +342,26 @@
     $("#rod-mapa").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(S.endereco);
     $("#rod-fones").innerHTML = S.corretores.map(function (c) { return '<a href="tel:+' + esc(c.whatsapp) + '">' + esc(c.telefone) + "</a>"; }).join(" · ");
     if (S.instagram) $("#rod-insta").innerHTML = '<a href="' + esc(S.instagram) + '" target="_blank" rel="noopener">Instagram</a>';
+    if (S.instagram) { var ri = $("#rede-insta"); ri.href = S.instagram; ri.hidden = false; }
     ligarBotoesWa(); atualizarStatus(); setInterval(atualizarStatus, 60000);
     ajustarForm(); $("#l-interesse").onchange = ajustarForm;
     $("#form-lead").onsubmit = enviarLead;
 
-    $$(".aba").forEach(function (a) {
-      a.onclick = function () {
-        $$(".aba").forEach(function (x) { x.classList.remove("ativa"); x.setAttribute("aria-selected", "false"); });
-        a.classList.add("ativa"); a.setAttribute("aria-selected", "true");
-        filtro.fin = a.getAttribute("data-fin"); filtro.tipo = ""; filtro.cidade = ""; filtro.bairro = "";
-        preencherSelects(); desenhar();
-      };
-    });
+    $("#f-fin").onchange = function () { filtro.fin = this.value; filtro.tipo = ""; filtro.cidade = ""; filtro.bairro = ""; preencherSelects(); desenhar(); };
     $("#f-cidade").onchange = function () { filtro.cidade = this.value; filtro.bairro = ""; filtro.tipo = $("#f-tipo").value; preencherSelects(); };
     $("#form-busca").onsubmit = function (e) {
       e.preventDefault();
       filtro.tipo = $("#f-tipo").value; filtro.cidade = $("#f-cidade").value; filtro.bairro = $("#f-bairro").value;
+      filtro.min = valorNum($("#f-min").value); filtro.max = valorNum($("#f-max").value); filtro.cod = $("#f-cod").value.trim();
       desenhar(); track("search", { finalidade: filtro.fin, tipo: filtro.tipo, cidade: filtro.cidade, bairro: filtro.bairro });
       $("#imoveis").scrollIntoView({ behavior: "smooth" });
     };
+    $("#b-inicio").onclick = function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+    $("#b-fav").onclick = function () { desenharFav(); $("#m-fav").hidden = false; document.body.style.overflow = "hidden"; };
+    $("#b-menu").onclick = function () { $("#m-menu").hidden = false; document.body.style.overflow = "hidden"; };
+    $$("[data-fechar-menu]").forEach(function (a) { a.onclick = function () { fechar($("#m-menu")); }; });
     $$("[data-abrir=privacidade]").forEach(function (a) {
-      a.onclick = function (e) { e.preventDefault(); $("#m-privacidade").hidden = false; document.body.style.overflow = "hidden"; };
+      a.onclick = function (e) { e.preventDefault(); $("#m-menu").hidden = true; $("#m-privacidade").hidden = false; document.body.style.overflow = "hidden"; };
     });
     $$(".modal").forEach(function (m) {
       m.addEventListener("click", function (e) { if (e.target === m) fechar(m); });
@@ -324,13 +374,7 @@
     iniciarCookies();
 
     carregar().then(function () {
-      var h = /^#imovel=(.+)$/.exec(location.hash), cod = h && decodeURIComponent(h[1]);
-      imoveis.forEach(function (i) { if (i.codigo === cod) filtro.fin = i.finalidade; });
-      $$(".aba").forEach(function (a) {
-        var on = a.getAttribute("data-fin") === filtro.fin;
-        a.classList.toggle("ativa", on); a.setAttribute("aria-selected", on ? "true" : "false");
-      });
-      preencherSelects(); desenhar(); lerHash();
+      preencherSelects(); desenhar(); capaFoto(); lerHash();
     });
   }
   iniciar();
