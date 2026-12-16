@@ -176,7 +176,7 @@
     if (i.quartos) it.push(IC.quarto + "<b>" + i.quartos + "</b><small>" + (i.quartos > 1 ? "quartos" : "quarto") + "</small>");
     if (i.banheiros) it.push(IC.banho + "<b>" + i.banheiros + "</b><small>" + (i.banheiros > 1 ? "banheiros" : "banheiro") + "</small>");
     if (i.vagas) it.push(IC.vaga + "<b>" + i.vagas + "</b><small>" + (i.vagas > 1 ? "vagas" : "vaga") + "</small>");
-    var area = i.area_total || i.area_construida;
+    var area = i.area_construida || i.area_total;
     if (area) it.push(IC.area + "<b>" + String(area).replace(".", ",") + "</b><small>m²</small>");
     var tag = neg ? "Negociado" : (i.finalidade === "locacao" ? "Para alugar" : "À venda");
     return '<article class="card' + (neg ? " negociado" : "") + '" data-cod="' + esc(i.codigo) + '">' +
