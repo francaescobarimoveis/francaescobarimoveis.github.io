@@ -197,7 +197,7 @@
       "</div>" +
       '<div class="card-corpo"><span class="tag' + (neg ? " neg" : "") + '">' + tag + '</span>' +
       '<h3 class="card-tit"><a href="#imovel=' + encodeURIComponent(i.codigo) + '" class="card-link">' + esc(i.titulo) + "</a></h3>" +
-      '<p class="card-loc">' + esc(i.bairro) + " - " + esc(cidadeDe(i)) + "/RJ</p>" +
+      '<p class="card-loc">' + (i.bairro ? esc(i.bairro) + " - " : "") + esc(cidadeDe(i)) + "/RJ</p>" +
       '<p class="card-cod">Cód. ' + esc(i.codigo) + " · " + esc(i.tipo) + "</p>" +
       (it.length ? '<div class="card-info">' + it.map(function (x) { return "<span>" + x + "</span>"; }).join("") + "</div>" : "") +
       '<p class="card-preco">' + brl(i.valor) + (i.finalidade === "locacao" ? " <small>/mês</small>" : "") + "</p></div></article>";
@@ -263,7 +263,7 @@
     var msg = "Olá! Tenho interesse no imóvel " + i.codigo + " – " + i.titulo + " – " + linkImovel(i.codigo);
     $("#m-conteudo").innerHTML =
       '<div class="galeria" id="galeria">' + (fotos || '<div class="sem-foto-g">Fotos em breve</div>') + "</div>" +
-      '<div class="det"><span class="muted">' + esc(i.tipo) + " · " + esc(i.bairro) + ", " + esc(i.cidade || "Araruama") + " · Cód. " + esc(i.codigo) + "</span>" +
+      '<div class="det"><span class="muted">' + esc(i.tipo) + " · " + (i.bairro ? esc(i.bairro) + ", " : "") + esc(i.cidade || "Araruama") + " · Cód. " + esc(i.codigo) + "</span>" +
       "<h2>" + esc(i.titulo) + "</h2>" +
       '<div class="det-preco">' + brl(i.valor) + (i.finalidade === "locacao" ? " <small>/mês</small>" : "") + "</div>" +
       (extras.length ? '<div class="muted">' + esc(extras.join(" · ")) + "</div>" : "") +

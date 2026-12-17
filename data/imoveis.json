@@ -375,5 +375,33 @@
     ],
     "status": "disponivel",
     "destaque": false
+  },
+  {
+    "codigo": "CASA09",
+    "finalidade": "venda",
+    "tipo": "Casa",
+    "titulo": "Casa de 2 quartos com churrasqueira a menos de 100 m da rodovia",
+    "bairro": "",
+    "cidade": "Araruama",
+    "valor": 250000,
+    "quartos": 2,
+    "descricao": "Casa de dois quartos disponível para venda próximo à rodovia.\n\nComposta por dois quartos, sala, cozinha, banheiro social, garagem, churrasqueira e um pequeno quintal.\n\nLocalizada a menos de 100 metros da rodovia, com fácil acesso e versatilidade.\n\nDocumentação OK.",
+    "caracteristicas": [
+      "Garagem",
+      "Churrasqueira",
+      "Pequeno quintal",
+      "Documentação OK",
+      "A menos de 100 m da rodovia"
+    ],
+    "fotos": [
+      "fotos/CASA09/01-garagem-churrasqueira.jpg",
+      "fotos/CASA09/02-churrasqueira.jpg",
+      "fotos/CASA09/03-garagem-coberta.jpg",
+      "fotos/CASA09/04-sala.jpg",
+      "fotos/CASA09/05-quarto.jpg",
+      "fotos/CASA09/06-banheiro.jpg"
+    ],
+    "status": "disponivel",
+    "destaque": false
   }
 ]
