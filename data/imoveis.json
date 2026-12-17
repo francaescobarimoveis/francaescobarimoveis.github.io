@@ -227,5 +227,47 @@
     ],
     "status": "disponivel",
     "destaque": false
+  },
+  {
+    "codigo": "CASA05",
+    "finalidade": "venda",
+    "tipo": "Casa",
+    "titulo": "Arte e sofisticação no Alto da Pontinha",
+    "bairro": "Pontinha",
+    "cidade": "Araruama",
+    "valor": 1100000,
+    "quartos": 3,
+    "suites": 1,
+    "descricao": "Arte e sofisticação no Alto da Pontinha.\n\nUma residência com identidade única na região mais valorizada de Araruama. A união perfeita entre o charme rústico, o design exclusivo e o lazer completo.\n\nEstrutura e ambientes:\n• 3 quartos (1 suíte)\n• Sala com pé-direito duplo e mezanino\n• Cozinha e banheiro social com azulejaria diferenciada\n• Piso terracota\n• Área de serviço\n\nLazer e área externa:\n• Piscina e sauna\n• Área de churrasqueira\n• Quarto externo",
+    "caracteristicas": [
+      "Suíte",
+      "Sala com pé-direito duplo e mezanino",
+      "Piso terracota",
+      "Azulejaria diferenciada",
+      "Piscina",
+      "Sauna",
+      "Área de churrasqueira",
+      "Quarto externo"
+    ],
+    "fotos": [
+      "fotos/CASA05/01-sala-escada.jpg",
+      "fotos/CASA05/02-cozinha.jpg",
+      "fotos/CASA05/03-banheiro-social.jpg",
+      "fotos/CASA05/04-quarto.jpg",
+      "fotos/CASA05/05-quarto-suite-banheiro.jpg",
+      "fotos/CASA05/06-quarto-2.jpg",
+      "fotos/CASA05/07-quarto-3.jpg",
+      "fotos/CASA05/08-fachada.jpg",
+      "fotos/CASA05/09-entrada-garagem.jpg",
+      "fotos/CASA05/10-quintal-edicula.jpg",
+      "fotos/CASA05/11-piscina.jpg",
+      "fotos/CASA05/12-sala-2.jpg",
+      "fotos/CASA05/13-mezanino.jpg",
+      "fotos/CASA05/14-varanda-superior.jpg",
+      "fotos/CASA05/15-quarto-externo.jpg",
+      "fotos/CASA05/16-lateral-garagem.jpg"
+    ],
+    "status": "disponivel",
+    "destaque": true
   }
 ]
