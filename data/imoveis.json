@@ -450,5 +450,40 @@
     ],
     "status": "disponivel",
     "destaque": false
+  },
+  {
+    "codigo": "CASA11",
+    "finalidade": "locacao",
+    "tipo": "Casa",
+    "titulo": "Casa com 3 quartos em condomínio fechado no Viaduto, a menos de 50 m da Amaral Peixoto",
+    "bairro": "Viaduto",
+    "cidade": "Araruama",
+    "valor": 2190,
+    "quartos": 3,
+    "descricao": "Oportunidade! Casa com três quartos para alugar dentro de condomínio fechado, a menos de cinco minutos do centro.\n\nContendo três quartos, banheiro social, sala, cozinha, área de serviço, varanda coberta e excelente espaço de quintal.\n\nLocalizada no Viaduto, a menos de 50 metros da Rodovia Amaral Peixoto e a 5 minutos do centro.\n\nValor: R$ 2.190,00 (não paga taxa de condomínio).\n\nSem a necessidade de caução, conforme a análise da ficha.",
+    "caracteristicas": [
+      "Condomínio fechado",
+      "Varanda coberta",
+      "Área de serviço",
+      "Excelente quintal",
+      "Não paga taxa de condomínio",
+      "Sem caução conforme análise da ficha",
+      "A menos de 50 m da Rodovia Amaral Peixoto",
+      "A 5 min do centro"
+    ],
+    "fotos": [
+      "fotos/CASA11/01-varanda-coberta.jpg",
+      "fotos/CASA11/02-quarto.jpg",
+      "fotos/CASA11/03-quarto-2.jpg",
+      "fotos/CASA11/04-quarto-3.jpg",
+      "fotos/CASA11/05-cozinha.jpg",
+      "fotos/CASA11/06-sala.jpg",
+      "fotos/CASA11/07-quintal.jpg",
+      "fotos/CASA11/08-area-servico.jpg",
+      "fotos/CASA11/09-quintal-2.jpg",
+      "fotos/CASA11/10-quintal-frente.jpg"
+    ],
+    "status": "disponivel",
+    "destaque": false
   }
 ]
