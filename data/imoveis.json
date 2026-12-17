@@ -403,5 +403,52 @@
     ],
     "status": "disponivel",
     "destaque": false
+  },
+  {
+    "codigo": "CASA10",
+    "finalidade": "venda",
+    "tipo": "Casa",
+    "titulo": "Casa com piscina, sauna e salão de jogos com vista para a lagoa, na Pontinha",
+    "bairro": "Pontinha",
+    "cidade": "Araruama",
+    "valor": 690000,
+    "quartos": 3,
+    "suites": 1,
+    "descricao": "Com vista para a lagoa, na Pontinha!\n\nCasa com três quartos, sendo uma suíte, sala, cozinha, banheiro social, varanda, área gourmet, piscina, sauna, banheiro externo e um salão de jogos excepcional com vista para a Lagoa de Araruama.\n\nLocalizada no melhor bairro de Araruama, perto da orla Oscar Niemeyer e com essa vista deslumbrante.\n\nDocumentação OK.\nAceita financiamento bancário.",
+    "caracteristicas": [
+      "Suíte",
+      "Varanda",
+      "Área gourmet",
+      "Piscina",
+      "Sauna",
+      "Banheiro externo",
+      "Salão de jogos com vista para a lagoa",
+      "Perto da orla Oscar Niemeyer",
+      "Documentação OK",
+      "Aceita financiamento bancário"
+    ],
+    "fotos": [
+      "fotos/CASA10/01-fachada-piscina.jpg",
+      "fotos/CASA10/02-piscina.jpg",
+      "fotos/CASA10/03-churrasqueira.jpg",
+      "fotos/CASA10/04-sala-jantar.jpg",
+      "fotos/CASA10/05-sala.jpg",
+      "fotos/CASA10/06-sala-2.jpg",
+      "fotos/CASA10/07-quarto.jpg",
+      "fotos/CASA10/08-quarto-corredor.jpg",
+      "fotos/CASA10/09-quarto-suite.jpg",
+      "fotos/CASA10/10-banheiro.jpg",
+      "fotos/CASA10/11-quarto-2.jpg",
+      "fotos/CASA10/12-banheiro-2.jpg",
+      "fotos/CASA10/13-quarto-3.jpg",
+      "fotos/CASA10/14-cozinha.jpg",
+      "fotos/CASA10/15-cozinha-2.jpg",
+      "fotos/CASA10/16-copa.jpg",
+      "fotos/CASA10/17-salao-jogos.jpg",
+      "fotos/CASA10/18-varanda-vista-lagoa.jpg",
+      "fotos/CASA10/19-salao-jogos-2.jpg"
+    ],
+    "status": "disponivel",
+    "destaque": false
   }
 ]
