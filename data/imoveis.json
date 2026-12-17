@@ -304,5 +304,43 @@
     ],
     "status": "disponivel",
     "destaque": false
+  },
+  {
+    "codigo": "CASA07",
+    "finalidade": "venda",
+    "tipo": "Casa",
+    "titulo": "Casa a menos de 20 m da Estrada de São Vicente, na Picada",
+    "bairro": "Picada",
+    "cidade": "Araruama",
+    "valor": 295000,
+    "quartos": 2,
+    "suites": 1,
+    "descricao": "Casa a menos de 20 metros da Estrada de São Vicente.\n\nContendo dois quartos, sendo uma suíte, sala, cozinha integrada, banheiro social, área de serviço, área gourmet e um excelente quintal na parte da frente e dos fundos.\n\nLocalizada no bairro Picada, a menos de 20 metros da Estrada de São Vicente e a menos de 7 minutos do centro de Araruama.\n\nAceita financiamento bancário!",
+    "caracteristicas": [
+      "Suíte",
+      "Cozinha integrada",
+      "Área de serviço",
+      "Área gourmet",
+      "Quintal na frente e nos fundos",
+      "A menos de 20 m da Estrada de São Vicente",
+      "A menos de 7 min do centro de Araruama",
+      "Aceita financiamento bancário"
+    ],
+    "fotos": [
+      "fotos/CASA07/01-fachada.jpg",
+      "fotos/CASA07/02-sala.jpg",
+      "fotos/CASA07/03-cozinha.jpg",
+      "fotos/CASA07/04-cozinha-2.jpg",
+      "fotos/CASA07/05-corredor.jpg",
+      "fotos/CASA07/06-quarto.jpg",
+      "fotos/CASA07/07-banheiro-suite.jpg",
+      "fotos/CASA07/08-banheiro-2.jpg",
+      "fotos/CASA07/09-quarto-2.jpg",
+      "fotos/CASA07/10-quarto-2-corredor.jpg",
+      "fotos/CASA07/11-area-gourmet.jpg",
+      "fotos/CASA07/12-quintal-fundos.jpg"
+    ],
+    "status": "disponivel",
+    "destaque": false
   }
 ]
