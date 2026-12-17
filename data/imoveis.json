@@ -512,5 +512,34 @@
     ],
     "status": "disponivel",
     "destaque": false
+  },
+  {
+    "codigo": "TERR02",
+    "finalidade": "venda",
+    "tipo": "Terreno",
+    "titulo": "Lote de 600 m² na Pontinha, maior que os da região, a menos de 600 m da orla",
+    "bairro": "Pontinha",
+    "cidade": "Araruama",
+    "valor": 300000,
+    "area_total": 600,
+    "descricao": "Lote disponível no bairro Pontinha, excelente oportunidade.\n\nLote privilegiado, medindo 600 metros quadrados, sendo 20 metros de frente por 30 metros em ambos os lados (maior que os da região).\n\nA menos de 250 metros do asfalto e a menos de 600 metros da orla. Bairro nobre.\n\nDocumentação OK.\n\nValor: R$ 300.000,00.",
+    "caracteristicas": [
+      "600 m² (20 m de frente por 30 m de lateral)",
+      "Maior que os lotes da região",
+      "A menos de 250 m do asfalto",
+      "A menos de 600 m da orla",
+      "Bairro nobre",
+      "Documentação OK"
+    ],
+    "fotos": [
+      "fotos/TERR02/01-vista-aerea-medidas.jpg",
+      "fotos/TERR02/02-placa-vendo.jpg",
+      "fotos/TERR02/03-placa-vendo-2.jpg",
+      "fotos/TERR02/04-rua.jpg",
+      "fotos/TERR02/05-rua-2.jpg",
+      "fotos/TERR02/06-muro-frente.jpg"
+    ],
+    "status": "disponivel",
+    "destaque": false
   }
 ]
