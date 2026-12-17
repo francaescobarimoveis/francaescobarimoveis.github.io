@@ -485,5 +485,32 @@
     ],
     "status": "disponivel",
     "destaque": false
+  },
+  {
+    "codigo": "TERR01",
+    "finalidade": "venda",
+    "tipo": "Terreno",
+    "titulo": "Terreno de 450 m² com piscina na Pontinha, a menos de 500 m da orla",
+    "bairro": "Pontinha",
+    "cidade": "Araruama",
+    "valor": 350000,
+    "area_total": 450,
+    "descricao": "Terreno disponível para venda na Pontinha, já com piscina.\n\nMede 450 m², sendo 15 metros de frente por 30 metros de extensão em ambos os lados.\n\nLocalizado em bairro nobre, a menos de 500 metros da orla da Pontinha.\n\nPossui RGI.\n\nValor: R$ 350.000,00.",
+    "caracteristicas": [
+      "450 m² (15 m de frente por 30 m de extensão)",
+      "Já possui piscina",
+      "Bairro nobre",
+      "A menos de 500 m da orla da Pontinha",
+      "Possui RGI"
+    ],
+    "fotos": [
+      "fotos/TERR01/01-terreno.jpg",
+      "fotos/TERR01/02-piscina.jpg",
+      "fotos/TERR01/03-piscina-2.jpg",
+      "fotos/TERR01/04-terreno-2.jpg",
+      "fotos/TERR01/05-terreno-3.jpg"
+    ],
+    "status": "disponivel",
+    "destaque": false
   }
 ]
