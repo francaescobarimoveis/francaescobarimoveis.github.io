@@ -269,5 +269,40 @@
     ],
     "status": "disponivel",
     "destaque": true
+  },
+  {
+    "codigo": "CASA06",
+    "finalidade": "venda",
+    "tipo": "Casa",
+    "titulo": "Casa no Coqueiral a menos de 300 m da orla Oscar Niemeyer",
+    "bairro": "Coqueiral",
+    "cidade": "Araruama",
+    "valor": 330000,
+    "quartos": 2,
+    "suites": 1,
+    "descricao": "Casa à venda no bairro Coqueiral! Oportunidade!\n\nContendo dois quartos, sendo uma suíte, sala, cozinha integrada, banheiro social e um excelente quintal.\n\nLocalizada no Coqueiral, a menos de 300 metros da orla Oscar Niemeyer e a poucos metros da rodovia Amaral Peixoto.\n\nAceita financiamento bancário com pequena entrada!",
+    "caracteristicas": [
+      "Suíte",
+      "Cozinha integrada",
+      "Excelente quintal",
+      "A menos de 300 m da orla Oscar Niemeyer",
+      "Perto da Rodovia Amaral Peixoto",
+      "Aceita financiamento com pequena entrada"
+    ],
+    "fotos": [
+      "fotos/CASA06/01-fachada.jpg",
+      "fotos/CASA06/02-sala.jpg",
+      "fotos/CASA06/03-cozinha.jpg",
+      "fotos/CASA06/04-sala-2.jpg",
+      "fotos/CASA06/05-quarto.jpg",
+      "fotos/CASA06/06-banheiro-social.jpg",
+      "fotos/CASA06/07-banheiro-2.jpg",
+      "fotos/CASA06/08-quarto-2.jpg",
+      "fotos/CASA06/09-quintal.jpg",
+      "fotos/CASA06/10-quintal-fundos.jpg",
+      "fotos/CASA06/11-lateral.jpg"
+    ],
+    "status": "disponivel",
+    "destaque": false
   }
 ]
