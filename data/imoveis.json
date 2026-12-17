@@ -342,5 +342,38 @@
     ],
     "status": "disponivel",
     "destaque": false
+  },
+  {
+    "codigo": "CASA08",
+    "finalidade": "locacao",
+    "tipo": "Casa",
+    "titulo": "Casa para alugar no Barbudo, a menos de 50 m da lagoa",
+    "bairro": "Barbudo",
+    "cidade": "Araruama",
+    "valor": 1750,
+    "quartos": 2,
+    "suites": 1,
+    "descricao": "Casa disponível para locação no Barbudo, a menos de 50 metros da lagoa!\n\nContendo dois quartos, sendo uma suíte, sala, cozinha, banheiro social e área de serviço.\n\nLocalizada a menos de 300 metros da rodovia e a menos de 50 metros da Lagoa do Barbudo.\n\nValor: R$ 1.750,00 + taxas.",
+    "caracteristicas": [
+      "Suíte",
+      "Área de serviço",
+      "A menos de 50 m da Lagoa do Barbudo",
+      "A menos de 300 m da rodovia",
+      "Valor + taxas"
+    ],
+    "fotos": [
+      "fotos/CASA08/01-fachada.jpg",
+      "fotos/CASA08/02-sala.jpg",
+      "fotos/CASA08/03-cozinha.jpg",
+      "fotos/CASA08/04-quarto.jpg",
+      "fotos/CASA08/05-banheiro.jpg",
+      "fotos/CASA08/06-quarto-2.jpg",
+      "fotos/CASA08/07-banheiro-suite.jpg",
+      "fotos/CASA08/08-area-servico.jpg",
+      "fotos/CASA08/09-area-servico-2.jpg",
+      "fotos/CASA08/10-lateral.jpg"
+    ],
+    "status": "disponivel",
+    "destaque": false
   }
 ]
