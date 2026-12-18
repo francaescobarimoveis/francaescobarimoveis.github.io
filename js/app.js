@@ -116,6 +116,8 @@
     el.textContent = aberto
       ? "Atendendo agora pelo WhatsApp"
       : "Fora do horário (seg a sex 9h às 17h, sáb 9h às 12h). Mande sua mensagem e respondemos assim que abrirmos.";
+    var rs = $("#rod-status");
+    if (rs) { rs.className = "rod-status" + (aberto ? " aberto" : ""); rs.textContent = aberto ? "Aberto agora" : "Fechado agora"; }
   }
 
   /* ---------- Dados e filtros ---------- */
@@ -351,12 +353,17 @@
   /* ---------- Início ---------- */
   function iniciar() {
     $("#ano").textContent = new Date().getFullYear();
-    $("#corretores").innerHTML = S.corretores.map(function (c) { return '<p><strong>' + esc(c.nome) + '</strong> · CRECI ' + esc(c.creci) + '<br><a href="tel:+' + esc(c.whatsapp) + '">' + esc(c.telefone) + '</a></p>'; }).join("");
-    $("#rod-creci").textContent = "França e Escobar Imóveis - CRECI: 76.491/RJ - 92.659/RJ";
-    $("#rod-end").textContent = S.endereco;
+    $("#rod-end").textContent = S.endereco.replace(/CEP (\d{5})-(\d{3})/, "CEP\u00a0$1\u2011$2");
     $("#rod-mapa").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(S.endereco);
-    $("#rod-fones").innerHTML = S.corretores.map(function (c) { return '<p><a href="tel:+' + esc(c.whatsapp) + '">' + esc(c.telefone) + '</a><br><span class="mini">' + esc(c.nome) + " · CRECI " + esc(c.creci) + "</span></p>"; }).join("");
-    if (S.instagram) $("#rod-insta").innerHTML = '<a href="' + esc(S.instagram) + '" target="_blank" rel="noopener">Instagram</a>';
+    var IC_WA = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2z"/></svg>';
+    var IC_TEL = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.600 10.800a15 15 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.25 11.400 11.400 0 0 0 3.600.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.57 3.600a1 1 0 0 1-.25 1z"/></svg>';
+    $("#rod-fones").innerHTML = S.corretores.map(function (c) {
+      return '<article class="rod-cartao"><h3>' + esc(c.nome) + '</h3><p class="rod-creci">CRECI ' + esc(c.creci) + '</p><p class="rod-fone">' + esc(c.telefone) + '</p>' +
+        '<div class="rod-acoes"><a class="rod-acao" href="tel:+' + esc(c.whatsapp) + '">' + IC_TEL + ' Ligar</a>' +
+        '<a class="rod-acao rod-acao-wa" data-rod-wa="' + esc(c.id) + '" target="_blank" rel="noopener" href="https://wa.me/' + esc(c.whatsapp) + '?text=' + encodeURIComponent(TEXTOS.geral) + '">' + IC_WA + ' WhatsApp</a></div></article>';
+    }).join("");
+    $$("[data-rod-wa]").forEach(function (a) { a.onclick = function () { store("fe_corretor", a.getAttribute("data-rod-wa")); track("whatsapp_click", { origem: "rodape", corretor: a.getAttribute("data-rod-wa") }); }; });
+    if (S.instagram) $("#rod-insta").innerHTML = '<a class="rod-ig" href="' + esc(S.instagram) + '" target="_blank" rel="noopener" aria-label="Instagram da França e Escobar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm5 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm5.5-1.5h.01"/></svg><span>Siga no Instagram</span></a>';
     if (S.instagram) { var ri = $("#rede-insta"); ri.href = S.instagram; ri.hidden = false; }
     ligarBotoesWa(); atualizarStatus(); setInterval(atualizarStatus, 60000);
     ajustarForm(); $("#l-interesse").onchange = ajustarForm;
