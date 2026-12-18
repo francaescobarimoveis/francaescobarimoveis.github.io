@@ -251,7 +251,7 @@
     imoveis.forEach(function (x) { if (x.codigo === cod) i = x; });
     if (!i) return;
     var neg = i.status === "negociado";
-    var fotos = (i.fotos || []).map(function (f, n) { return '<img loading="lazy" src="' + esc(f) + '" alt="' + esc(i.titulo) + " – foto " + (n + 1) + '">'; }).join("");
+    var fotos = (i.fotos || []).map(function (f, n) { return '<div class="slide"><img class="slide-bg" loading="lazy" src="' + esc(f) + '" alt="" aria-hidden="true"><img class="slide-fg" loading="lazy" src="' + esc(f) + '" alt="' + esc(i.titulo) + " – foto " + (n + 1) + '"></div>'; }).join("");
     var chips = [];
     if (i.quartos) chips.push(i.quartos + " quarto(s)");
     if (i.suites) chips.push(i.suites + " suíte(s)");
